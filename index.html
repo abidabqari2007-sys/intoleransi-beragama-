@@ -1,691 +1,925 @@
 <!DOCTYPE html>
+
 <html lang="id">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Intoleransi Beragama di Lingkungan Mahasiswa — Abid Abqari (Unand)</title>
-  <style>
-    :root {
-      --bg: #f4f7f5;
-      --surface: #ffffff;
-      --surface-alt: #eef3f0;
-      --text: #16201a;
-      --muted: #536259;
-      --primary: #0f5c4c;
-      --primary-soft: #e0f0ec;
-      --accent: #b45309;
-      --accent-soft: #fef3c7;
-      --danger: #b91c1c;
-      --danger-soft: #fee2e2;
-      --success: #15803d;
-      --success-soft: #dcfce7;
-      --border: #d7e0da;
-      --radius: 14px;
-      --shadow: 0 8px 24px rgba(15, 32, 24, 0.06);
-    }
 
-    * { box-sizing: border-box; }
+<meta charset="UTF-8">
 
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 24px 16px 64px;
-    }
+<title>Harmoni Kampus - Intoleransi Beragama</title>
 
-    header.hero {
-      background: linear-gradient(135deg, #0f5c4c, #1b3b36);
-      color: #fff;
-      padding: 28px;
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-    }
+<style>
 
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 5px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
+:root {
 
-    header.hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.45rem, 3vw, 2.1rem);
-      line-height: 1.25;
-    }
+  --primary:#0f766e;
 
-    header.hero p {
-      margin: 0;
-      color: rgba(255, 255, 255, 0.88);
-      font-size: 0.96rem;
-    }
+  --dark:#115e59;
 
-    nav.tabs {
-      position: sticky;
-      top: 10px;
-      z-index: 20;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-      margin: 18px 0 22px;
-      padding: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-    }
+  --bg:#f4f7f6;
 
-    .tab-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.94rem;
-      padding: 11px 10px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: 0.18s ease;
-    }
+  --white:#fff;
 
-    .tab-btn:hover { background: var(--surface-alt); color: var(--text); }
-    .tab-btn.active { background: var(--primary); color: #fff; }
+  --text:#1e293b;
 
-    .panel { display: none; }
-    .panel.active { display: block; }
+}
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
+* {
 
-    .card h2 {
-      margin: 0 0 6px;
-      font-size: 1.15rem;
-    }
+  box-sizing:border-box;
 
-    .sub {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
+  margin:0;
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
+  padding:0;
 
-    .selectable {
-      text-align: left;
-      width: 100%;
-      background: var(--surface-alt);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      cursor: pointer;
-      transition: 0.18s ease;
-      color: var(--text);
-    }
+}
 
-    .selectable:hover { border-color: var(--primary); }
-    .selectable.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-    }
+body {
 
-    .selectable strong { display: block; font-size: 1rem; margin-bottom: 4px; }
-    .selectable span { font-size: 0.86rem; color: var(--muted); }
+  font-family:Arial,sans-serif;
 
-    .detail-box {
-      margin-top: 12px;
-      padding: 14px 16px;
-      border-left: 4px solid var(--primary);
-      background: var(--primary-soft);
-      border-radius: 8px;
-      font-size: 0.95rem;
-    }
+  background:var(--bg);
 
-    .accordion-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 10px;
-      overflow: hidden;
-    }
+  color:var(--text);
 
-    .accordion-trigger {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 13px 16px;
-      background: var(--surface-alt);
-      border: 0;
-      font-weight: 600;
-      font-size: 0.96rem;
-      color: var(--text);
-      cursor: pointer;
-      text-align: left;
-    }
+  line-height:1.6;
 
-    .accordion-content {
-      display: none;
-      padding: 14px 16px;
-      background: var(--surface);
-      font-size: 0.93rem;
-      color: var(--muted);
-    }
+  padding-bottom:85px;
 
-    .accordion-item.open .accordion-content { display: block; }
+}
 
-    .case-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
+header {
 
-    .bubble {
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
+  background:linear-gradient(135deg,var(--dark),var(--primary));
 
-    .bubble.actor { background: #fff7ed; border-color: #fed7aa; }
-    .bubble.victim { background: #f1f5f9; border-color: #cbd5e1; }
-    .bubble .role { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; display: block; }
+  color:white;
 
-    .theory-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+  padding:25px 18px;
 
-    .chip-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
+  position:sticky;
 
-    .chip-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
+  top:0;
 
-    .list-clean {
-      margin: 0;
-      padding-left: 18px;
-    }
+  z-index:10;
 
-    .list-clean li { margin-bottom: 8px; }
+}
 
-    .avoid-item {
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--danger-soft);
-      border-left: 4px solid var(--danger);
-      margin-bottom: 10px;
-      font-size: 0.94rem;
-    }
+header h1 {
 
-    .quiz-q {
-      padding: 16px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 14px;
-      background: var(--surface-alt);
-    }
+  font-size:23px;
 
-    .quiz-q p { margin: 0 0 10px; font-weight: 600; }
+}
 
-    .opt-btn {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 10px 12px;
-      margin-bottom: 7px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      cursor: pointer;
-      font-size: 0.92rem;
-    }
+header p {
 
-    .opt-btn.correct { background: var(--success-soft); border-color: var(--success); font-weight: 600; }
-    .opt-btn.wrong { background: var(--danger-soft); border-color: var(--danger); }
+  font-size:13px;
 
-    .feedback {
-      margin-top: 8px;
-      font-size: 0.88rem;
-      color: var(--text);
-    }
+  margin-top:5px;
 
-    .actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-top: 12px;
-    }
+}
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: 0;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+.container {
 
-    .btn-secondary {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 11px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+  max-width:900px;
 
-    .score-box {
-      padding: 16px;
-      border-radius: 12px;
-      background: var(--primary-soft);
-      border: 1px solid var(--primary);
-      font-weight: 600;
-      margin-top: 14px;
-    }
+  margin:20px auto;
 
-    @media (max-width: 640px) {
-      nav.tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-  </style>
+  padding:0 15px;
+
+}
+
+.card {
+
+  background:white;
+
+  padding:18px;
+
+  border-radius:14px;
+
+  margin-bottom:16px;
+
+  box-shadow:0 4px 15px #00000010;
+
+}
+
+.card h2 {
+
+  color:var(--dark);
+
+  font-size:18px;
+
+  margin-bottom:12px;
+
+}
+
+button {
+
+  cursor:pointer;
+
+  font-size:14px;
+
+}
+
+.menu-button {
+
+  background:#ccfbf1;
+
+  border:1px solid var(--primary);
+
+  padding:12px;
+
+  border-radius:10px;
+
+  margin:4px;
+
+}
+
+.menu-button.active {
+
+  background:var(--primary);
+
+  color:white;
+
+}
+
+.section {
+
+  display:none;
+
+}
+
+.section.active {
+
+  display:block;
+
+}
+
+.detail {
+
+  background:#f0fdfa;
+
+  padding:14px;
+
+  margin-top:12px;
+
+  border-radius:10px;
+
+  border-left:4px solid var(--primary);
+
+}
+
+.item {
+
+  padding:13px;
+
+  border:1px solid #ddd;
+
+  border-radius:10px;
+
+  margin:8px 0;
+
+  background:#fff;
+
+}
+
+.item button {
+
+  background:none;
+
+  border:none;
+
+  width:100%;
+
+  text-align:left;
+
+  font-weight:bold;
+
+  color:var(--dark);
+
+}
+
+.answer {
+
+  display:none;
+
+  margin-top:10px;
+
+  font-size:14px;
+
+}
+
+.item.open .answer {
+
+  display:block;
+
+}
+
+.nav {
+
+  position:fixed;
+
+  bottom:0;
+
+  width:100%;
+
+  display:grid;
+
+  grid-template-columns:repeat(4,1fr);
+
+  background:white;
+
+  box-shadow:0 -3px 12px #0001;
+
+}
+
+.nav button {
+
+  padding:12px 3px;
+
+  border:none;
+
+  background:white;
+
+  color:var(--dark);
+
+  font-weight:bold;
+
+}
+
+.nav button.active {
+
+  background:#ccfbf1;
+
+}
+
+.primary-btn {
+
+  background:var(--primary);
+
+  color:white;
+
+  padding:12px 18px;
+
+  border:none;
+
+  border-radius:9px;
+
+  margin-top:12px;
+
+}
+
+.option {
+
+  display:block;
+
+  width:100%;
+
+  text-align:left;
+
+  background:white;
+
+  border:1px solid #ddd;
+
+  padding:12px;
+
+  border-radius:9px;
+
+  margin:8px 0;
+
+}
+
+.option.correct {
+
+  background:#dcfce7;
+
+  border-color:green;
+
+}
+
+.option.wrong {
+
+  background:#fee2e2;
+
+  border-color:red;
+
+}
+
+.feedback {
+
+  margin-top:12px;
+
+  padding:12px;
+
+  border-radius:10px;
+
+}
+
+@media(max-width:500px) {
+
+  header h1 {font-size:20px;}
+
+  .nav button {font-size:11px;}
+
+}
+
+</style>
+
 </head>
+
 <body>
-  <div class="container">
-    <header class="hero">
-      <div class="badge">Makalah Agama • Abid Abqari (Universitas Andalas)</div>
-      <h1>Intoleransi Beragama di Lingkungan Mahasiswa</h1>
-      <p>Aplikasi interaktif pemahaman masalah, solusi &amp; saran, cara menghindari, serta kuis singkat.</p>
-    </header>
 
-    <nav class="tabs" role="tablist" aria-label="Menu utama">
-      <button class="tab-btn active" data-tab="masalah" role="tab">🔍 Masalah</button>
-      <button class="tab-btn" data-tab="solusi" role="tab">💡 Solusi</button>
-      <button class="tab-btn" data-tab="hindari" role="tab">🛡️ Hindari</button>
-      <button class="tab-btn" data-tab="kuis" role="tab">📝 Kuis (6)</button>
-    </nav>
+<header>
 
-    <!-- TAB 1: MASALAH -->
-    <section id="masalah" class="panel active">
-      <div class="card">
-        <h2>1. Ranah Kemunculan di Kehidupan Mahasiswa</h2>
-        <p class="sub">Tekan salah satu ranah di bawah ini untuk melihat penjelasan singkatnya.</p>
-        <div class="grid-3" id="ranahGrid"></div>
-        <div class="detail-box" id="ranahDetail"></div>
-      </div>
+  <h1>Intoleransi Beragama di Lingkungan Mahasiswa</h1>
 
-      <div class="card">
-        <h2>2. Bentuk-Bentuk Intoleransi (Tekan untuk Membuka)</h2>
-        <p class="sub">Berdasarkan Bab II Pembahasan makalah.</p>
-        <div id="bentukAccordion"></div>
-      </div>
+  <p>Aplikasi edukasi, solusi, pencegahan dan kuis interaktif</p>
 
-      <div class="card">
-        <h2>3. Faktor Penyebab Intoleransi</h2>
-        <p class="sub">Tekan tiap faktor untuk melihat pemicu utamanya.</p>
-        <div class="grid-3" id="faktorGrid"></div>
-        <div class="detail-box" id="faktorDetail"></div>
-      </div>
+  <small>Abid Abqari | Universitas Andalas</small>
 
-      <div class="card">
-        <h2>4. Simulasi Kasus &amp; 3 Teori Sosial</h2>
-        <p class="sub">Ilustrasi hipotetis grup percakapan perkuliahan. Pilih teori untuk melihat analisisnya.</p>
-        <div class="case-grid">
-          <div class="bubble actor">
-            <span class="role">Anggota Grup Kuliah (Ilustrasi)</span>
-            Mengirim komentar yang mengejek praktik ibadah kelompok agama tertentu lalu ikut disebarkan di grup.
-          </div>
-          <div class="bubble victim">
-            <span class="role">Mahasiswa yang Tersinggung</span>
-            Memilih diam dan mengurangi interaksi sosial di kelas maupun kelompok tugas.
-          </div>
-        </div>
-        <div class="theory-tabs" id="theoryTabs"></div>
-        <div class="detail-box" id="theoryDetail"></div>
-      </div>
-    </section>
+</header>
 
-    <!-- TAB 2: SOLUSI -->
-    <section id="solusi" class="panel">
-      <div class="card">
-        <h2>💡 Solusi &amp; Saran Strategis</h2>
-        <p class="sub">Langkah preventif dan kuratif di tingkat mahasiswa, kelas, dan institusi kampus.</p>
-        <ul class="list-clean">
-          <li><strong>Literasi Keagamaan &amp; Konteks:</strong> Mempelajari ajaran agama secara utuh dari rujukan kredibel, bukan potongan konten media sosial.</li>
-          <li><strong>Moderasi Ruang Diskusi &amp; Grup Kelas:</strong> Menetapkan aturan etika komunikasi bersama (anti-ejekan, anti-doxxing, verifikasi sebelum meneruskan pesan).</li>
-          <li><strong>Dialog Lintas Iman &amp; Kerja Kelompok Inklusif:</strong> Mendorong kolaborasi akademik lintas latar belakang untuk membangun empati berbasis pengalaman nyata.</li>
-          <li><strong>Kanal Pelaporan &amp; Pendampingan Kampus:</strong> Menyediakan mekanisme mediasi yang aman bagi mahasiswa yang mengalami perundungan berbasis keyakinan.</li>
-        </ul>
-      </div>
-    </section>
+<main class="container">
 
-    <!-- TAB 3: HINDARI -->
-    <section id="hindari" class="panel">
-      <div class="card">
-        <h2>🛡️ Perilaku yang Perlu Dihindari</h2>
-        <p class="sub">Kebiasaan kecil yang sering menjadi pintu masuk intoleransi di kampus.</p>
-        <div class="avoid-item"><strong>Generalisasi ("Semua penganut X...").</strong> Menilai satu komunitas dari kesalahan individu atau framing viral.</div>
-        <div class="avoid-item"><strong>Candaan merendahkan ibadah.</strong> Menjadikan simbol, pakaian, atau ritual keagamaan sebagai bahan lelucon grup.</div>
-        <div class="avoid-item"><strong>Forward tanpa verifikasi.</strong> Menyebarkan tangkapan layar provokatif atau hoaks sektarian di WhatsApp/Telegram/X.</div>
-        <div class="avoid-item"><strong>Eksklusi akademik.</strong> Menolak anggota kelompok tugas atau organisasi kampus semata karena perbedaan keyakinan.</div>
-      </div>
-    </section>
+<!-- MASALAH -->
 
-    <!-- TAB 4: KUIS (6) -->
-    <section id="kuis" class="panel">
-      <div class="card">
-        <h2>📝 Kuis Singkat (6 Soal)</h2>
-        <p class="sub">Pilih jawaban untuk melihat umpan balik langsung, lalu hitung skor akhir.</p>
-        <div id="quizContainer"></div>
-        <div class="actions">
-          <button class="btn-primary" id="submitQuizBtn">Hitung Skor</button>
-          <button class="btn-secondary" id="resetQuizBtn">Ulangi Kuis</button>
-        </div>
-        <div id="quizScore" class="score-box" style="display:none;"></div>
-      </div>
-    </section>
-  </div>
+<section id="masalah" class="section active">
 
-  <script>
-    const RANAH_DATA = [
-      {
-        title: "Ucapan",
-        short: "Mengejek atau merendahkan keyakinan",
-        detail: "Ucapan: Sikap tidak menghargai yang muncul lewat ejekan atau candaan yang merendahkan keyakinan maupun praktik keagamaan orang lain."
-      },
-      {
-        title: "Pergaulan",
-        short: "Mengucilkan atau membatasi relasi",
-        detail: "Pergaulan: Kecenderungan membatasi pertemanan, kerja kelompok, atau ruang organisasi kampus hanya pada kelompok sekeyakinan."
-      },
-      {
-        title: "Ruang Digital",
-        short: "Ujaran kebencian & info provokatif",
-        detail: "Ruang Digital: Penyebaran meme sarkastik, potongan khotbah/video di luar konteks, komentar kebencian, dan provokasi di media sosial."
-      }
-    ];
+<div class="card">
 
-    const BENTUK_DATA = [
-      {
-        title: "Intoleransi Verbal & Simbolik",
-        body: "Ejekan, stigma, labelisasi negatif, atau pelecehan terhadap simbol dan praktik ibadah kelompok lain."
-      },
-      {
-        title: "Diskriminasi Sosial & Akademik",
-        body: "Pengucilan dalam diskusi kelas, pembagian tugas, atau akses kepemimpinan mahasiswa berbasis identitas agama."
-      },
-      {
-        title: "Intoleransi Digital (Cyber Intolerance)",
-        body: "Kampanye pembencian daring, perundungan berbasis keyakinan, serta penyebaran disinformasi pemecah belah."
-      },
-      {
-        title: "Koersi & Pembatasan Ruang Ekspresi",
-        body: "Tekanan agar kelompok minoritas menyembunyikan identitas atau tidak menjalankan kegiatan keagamaan yang sah."
-      }
-    ];
+<h2>1. Ranah Kemunculan Intoleransi</h2>
 
-    const FAKTOR_DATA = [
-      {
-        title: "Eksklusivisme Kaku",
-        short: "Menganggap kebenaran tunggal menutup ruang dialog",
-        detail: "Pemicu utama: Memahami klaim kebenaran internal sebagai alasan untuk merendahkan atau menolak keberadaan pihak lain."
-      },
-      {
-        title: "Echo Chamber Digital",
-        short: "Algoritma memperkuat bias kelompok",
-        detail: "Pemicu utama: Paparan berulang pada konten sepihak membuat mahasiswa mengira stereotip daring adalah realitas penuh."
-      },
-      {
-        title: "Minimnya Kontak Lintas Kelompok",
-        short: "Jarak sosial memelihara prasangka",
-        detail: "Pemicu utama: Kurangnya interaksi tatap muka yang setara sehingga kecurigaan lebih mudah tumbuh dibanding empati."
-      }
-    ];
+<button class="menu-button" onclick="ranah('Ucapan')">Ucapan</button>
 
-    const TEORI_DATA = [
-      {
-        name: "Teori Konflik Sosial (Coser)",
-        text: "Teori Konflik Sosial (Lewis A. Coser): Perbedaan kepentingan, kekuasaan, dan relasi antarkelompok dapat berkembang menjadi pertentangan nyata jika ejekan dan batas kelompok dibiarkan memanas."
-      },
-      {
-        name: "Teori Identitas Sosial (Tajfel & Turner)",
-        text: "Teori Identitas Sosial (Tajfel & Turner): Individu cenderung menaikkan harga diri kelompoknya (in-group) dengan merendahkan kelompok luar (out-group), terutama saat identitas terpolarisasi."
-      },
-      {
-        name: "Teori Pembelajaran Sosial (Bandura)",
-        text: "Teori Pembelajaran Sosial (Bandura): Perilaku intoleran dipelajari melalui observasi, peniruan, dan penguatan sosial—misalnya ketika komentar ejekan di grup dibalas tawa atau diteruskan."
-      }
-    ];
+<button class="menu-button" onclick="ranah('Pergaulan')">Pergaulan</button>
 
-    const QUIZ_DATA = [
-      {
-        q: "1. Meneruskan tangkapan layar provokatif tentang ibadah kelompok lain di grup kuliah termasuk ranah...",
-        options: ["Ruang Digital", "Administrasi Akademik", "Etika Sitasi"],
-        answer: 0,
-        explain: "Penyebaran konten provokatif dan ujaran kebencian di platform daring masuk ke ranah Ruang Digital."
-      },
-      {
-        q: "2. Menurut Teori Pembelajaran Sosial (Bandura), ejekan di grup bisa bertahan karena...",
-        options: [
-          "Peniruan dan penguatan sosial (seperti tawa atau penyebaran ulang)",
-          "Perbedaan kurikulum fakultas",
-          "Ketiadaan aturan tata tertib perpustakaan"
-        ],
-        answer: 0,
-        explain: "Bandura menekankan modeling dan reinforcement dari lingkungan sekitar."
-      },
-      {
-        q: "3. Dampak langsung pada mahasiswa yang tersinggung dalam simulasi kasus adalah...",
-        options: [
-          "Menarik diri dan mengurangi interaksi kelas maupun tugas",
-          "Otomatis pindah jurusan",
-          "Menghapus seluruh mata kuliah"
-        ],
-        answer: 0,
-        explain: "Intoleransi berdampak pada iklim psikologis dan partisipasi akademik korban."
-      },
-      {
-        q: "4. Fokus utama Teori Identitas Sosial (Tajfel & Turner) adalah...",
-        options: [
-          "Kecenderungan favoritisme in-group dan bias terhadap out-group",
-          "Pengaturan jadwal kuliah semester",
-          "Teknik penulisan daftar pustaka"
-        ],
-        answer: 0,
-        explain: "Identitas kelompok dapat memicu bias antarkelompok bila tidak dikelola dengan kesadaran kritis."
-      },
-      {
-        q: "5. Langkah paling tepat saat melihat ejekan bernuansa agama di grup kelas adalah...",
-        options: [
-          "Menghentikan penyebaran, menegur secara proporsional, dan merujuk aturan diskusi",
-          "Membalas dengan ejekan serupa ke kelompok pengirim",
-          "Membagikannya ke akun anonim agar viral"
-        ],
-        answer: 0,
-        explain: "Dekskalasi dan moderasi berbasis aturan mencegah konflik meluas."
-      },
-      {
-        q: "6. Sikap yang perlu dihindari dalam pergaulan kampus multikultural adalah...",
-        options: [
-          "Generalisasi kolektif atas kesalahan individu",
-          "Verifikasi informasi sebelum berbagi",
-          "Kolaborasi tugas lintas latar belakang"
-        ],
-        answer: 0,
-        explain: "Generalisasi memperkuat stereotip dan memperlebar jarak sosial."
-      }
-    ];
+<button class="menu-button" onclick="ranah('Digital')">Ruang Digital</button>
 
-    // Tab switching
-    const tabButtons = document.querySelectorAll(".tab-btn");
-    const panels = document.querySelectorAll(".panel");
-    tabButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        tabButtons.forEach((b) => b.classList.remove("active"));
-        panels.forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-      });
-    });
+<div class="detail" id="ranahDetail">
 
-    // 1. Ranah
-    const ranahGrid = document.getElementById("ranahGrid");
-    const ranahDetail = document.getElementById("ranahDetail");
-    RANAH_DATA.forEach((item, idx) => {
-      const btn = document.createElement("button");
-      btn.className = "selectable" + (idx === 0 ? " active" : "");
-      btn.innerHTML = <strong>${item.title}</strong><span>${item.short}</span>;
-      btn.addEventListener("click", () => {
-        ranahGrid.querySelectorAll(".selectable").forEach((el) => el.classList.remove("active"));
-        btn.classList.add("active");
-        ranahDetail.textContent = item.detail;
-      });
-      ranahGrid.appendChild(btn);
-    });
-    ranahDetail.textContent = RANAH_DATA[0].detail;
+Sikap tidak menghargai melalui ejekan atau candaan yang merendahkan keyakinan orang lain.
 
-    // 2. Bentuk
-    const bentukAccordion = document.getElementById("bentukAccordion");
-    BENTUK_DATA.forEach((item, idx) => {
-      const wrap = document.createElement("div");
-      wrap.className = "accordion-item" + (idx === 0 ? " open" : "");
-      wrap.innerHTML = `
-        <button class="accordion-trigger" type="button">
-          <span>${item.title}</span>
-          <span>${idx === 0 ? "−" : "+"}</span>
-        </button>
-        <div class="accordion-content">${item.body}</div>
-      `;
-      const trigger = wrap.querySelector(".accordion-trigger");
-      trigger.addEventListener("click", () => {
-        const isOpen = wrap.classList.toggle("open");
-        trigger.lastElementChild.textContent = isOpen ? "−" : "+";
-      });
-      bentukAccordion.appendChild(wrap);
-    });
+</div>
 
-    // 3. Faktor
-    const faktorGrid = document.getElementById("faktorGrid");
-    const faktorDetail = document.getElementById("faktorDetail");
-    FAKTOR_DATA.forEach((item, idx) => {
-      const btn = document.createElement("button");
-      btn.className = "selectable" + (idx === 0 ? " active" : "");
-      btn.innerHTML = <strong>${item.title}</strong><span>${item.short}</span>;
-      btn.addEventListener("click", () => {
-        faktorGrid.querySelectorAll(".selectable").forEach((el) => el.classList.remove("active"));
-        btn.classList.add("active");
-        faktorDetail.textContent = item.detail;
-      });
-      faktorGrid.appendChild(btn);
-    });
-    faktorDetail.textContent = FAKTOR_DATA[0].detail;
+</div>
 
-    // 4. Teori Sosial
-    const theoryTabs = document.getElementById("theoryTabs");
-    const theoryDetail = document.getElementById("theoryDetail");
-    TEORI_DATA.forEach((t, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "chip-btn" + (idx === 0 ? " active" : "");
-      btn.textContent = t.name;
-      btn.addEventListener("click", () => {
-        theoryTabs.querySelectorAll(".chip-btn").forEach((el) => el.classList.remove("active"));
-        btn.classList.add("active");
-        theoryDetail.textContent = t.text;
-      });
-      theoryTabs.appendChild(btn);
-    });
-    theoryDetail.textContent = TEORI_DATA[0].text;
+<div class="card">
 
-    // Kuis (6)
-    const quizContainer = document.getElementById("quizContainer");
-    const userAnswers = Array(QUIZ_DATA.length).fill(null);
+<h2>2. Bentuk-Bentuk Intoleransi</h2>
 
-    function renderQuiz() {
-      quizContainer.innerHTML = "";
-      QUIZ_DATA.forEach((item, qIdx) => {
-        const box = document.createElement("div");
-        box.className = "quiz-q";
-        const qText = document.createElement("p");
-        qText.textContent = item.q;
-        box.appendChild(qText);
+<div id="bentuk"></div>
 
-        const feedback = document.createElement("div");
-        feedback.className = "feedback";
+</div>
 
-        item.options.forEach((opt, oIdx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "opt-btn";
-          btn.textContent = opt;
-          btn.addEventListener("click", () => {
-            userAnswers[qIdx] = oIdx;
-            box.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("correct", "wrong"));
-            if (oIdx === item.answer) {
-              btn.classList.add("correct");
-              feedback.textContent = "Benar — " + item.explain;
-            } else {
-              btn.classList.add("wrong");
-              box.querySelectorAll(".opt-btn")[item.answer].classList.add("correct");
-              feedback.textContent = "Kurang tepat — " + item.explain;
-            }
-          });
-          box.appendChild(btn);
-        });
+<div class="card">
 
-        box.appendChild(feedback);
-        quizContainer.appendChild(box);
-      });
-    }
+<h2>3. Faktor Penyebab Intoleransi</h2>
 
-    renderQuiz();
+<div id="faktor"></div>
 
-    document.getElementById("submitQuizBtn").addEventListener("click", () => {
-      const score = userAnswers.reduce((acc, ans, i) => acc + (ans === QUIZ_DATA[i].answer ? 1 : 0), 0);
-      const answeredCount = userAnswers.filter((a) => a !== null).length;
-      const scoreBox = document.getElementById("quizScore");
-      scoreBox.style.display = "block";
-      scoreBox.textContent = Skor kamu: ${score} / ${QUIZ_DATA.length} (Terjawab: ${answeredCount} soal).;
-    });
+</div>
 
-    document.getElementById("resetQuizBtn").addEventListener("click", () => {
-      userAnswers.fill(null);
-      document.getElementById("quizScore").style.display = "none";
-      renderQuiz();
-    });
-  </script>
+<div class="card">
+
+<h2>4. Teori Sosial</h2>
+
+<div class="item">
+
+<button onclick="toggle(this)">Teori Konflik Sosial (Coser)</button>
+
+<div class="answer">
+
+Perbedaan kepentingan dan hubungan antarkelompok dapat berkembang menjadi konflik jika tidak dikelola dengan baik.
+
+</div>
+
+</div>
+
+<div class="item">
+
+<button onclick="toggle(this)">Teori Identitas Sosial</button>
+
+<div class="answer">
+
+Individu mengelompokkan diri berdasarkan identitas sehingga dapat muncul prasangka terhadap kelompok lain.
+
+</div>
+
+</div>
+
+<div class="item">
+
+<button onclick="toggle(this)">Teori Pembelajaran Sosial (Bandura)</button>
+
+<div class="answer">
+
+Perilaku toleran maupun intoleran dapat dipelajari melalui pengamatan dan peniruan lingkungan.
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SOLUSI -->
+
+<section id="solusi" class="section">
+
+<div class="card">
+
+<h2>1. Landasan Perspektif Islam</h2>
+
+<div class="detail">
+
+<strong>QS. Al-Hujurat [49]: 13</strong>
+
+<p>Manusia diciptakan berbangsa-bangsa dan bersuku-suku agar saling mengenal.</p>
+
+</div>
+
+<div class="detail">
+
+<strong>QS. Al-Baqarah [2]: 256</strong>
+
+<p>Tidak ada paksaan dalam agama.</p>
+
+</div>
+
+<div class="detail">
+
+<strong>Hadis Riwayat Bukhari dan Muslim</strong>
+
+<p>مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ</p>
+
+<p>Barang siapa beriman kepada Allah dan hari akhir, hendaklah berkata baik atau diam.</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>2. Upaya Penyelesaian</h2>
+
+<div id="solusiList"></div>
+
+</div>
+
+<div class="card">
+
+<h2>3. Saran Berdasarkan Peran</h2>
+
+<div id="saranList"></div>
+
+</div>
+
+</section>
+
+<!-- MENGHINDARI -->
+
+<section id="hindari" class="section">
+
+<div class="card">
+
+<h2>Checklist Menghindari Intoleransi</h2>
+
+<p id="progress">0 dari 6 kebiasaan dipilih</p>
+
+<div id="checklist"></div>
+
+</div>
+
+<div class="card">
+
+<h2>Langkah Saat Menemui Intoleransi</h2>
+
+<div class="item">
+
+<button onclick="toggle(this)">Langkah 1: Jangan Ikut Menyebarkan</button>
+
+<div class="answer">
+
+Hentikan penyebaran ejekan dan konten provokatif di media sosial.
+
+</div>
+
+</div>
+
+<div class="item">
+
+<button onclick="toggle(this)">Langkah 2: Tegur dengan Santun</button>
+
+<div class="answer">
+
+Ingatkan orang lain dengan bahasa yang baik dan bijaksana.
+
+</div>
+
+</div>
+
+<div class="item">
+
+<button onclick="toggle(this)">Langkah 3: Gunakan Mekanisme Kampus</button>
+
+<div class="answer">
+
+Laporkan tindakan diskriminasi melalui saluran resmi kampus.
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- KUIS -->
+
+<section id="kuis" class="section">
+
+<div class="card">
+
+<h2>Kuis Intoleransi Beragama</h2>
+
+<p id="nomor"></p>
+
+<h3 id="pertanyaan"></h3>
+
+<div id="pilihan"></div>
+
+<div id="hasil"></div>
+
+<button id="next" class="primary-btn" onclick="lanjut()" style="display:none">
+
+Soal Berikutnya
+
+</button>
+
+</div>
+
+</section>
+
+</main>
+
+<nav class="nav">
+
+<button class="active" onclick="pindah('masalah',this)">🔍<br>Masalah</button>
+
+<button onclick="pindah('solusi',this)">💡<br>Solusi</button>
+
+<button onclick="pindah('hindari',this)">🛡️<br>Hindari</button>
+
+<button onclick="pindah('kuis',this)">📝<br>Kuis</button>
+
+</nav>
+
+<script>
+
+// NAVIGASI
+
+function pindah(id,btn) {
+
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+
+ document.getElementById(id).classList.add('active');
+
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+
+ btn.classList.add('active');
+
+ window.scrollTo(0,0);
+
+}
+
+// RANAH
+
+function ranah(nama) {
+
+ const data={
+
+ Ucapan:"Sikap tidak menghargai melalui ejekan atau candaan yang merendahkan keyakinan orang lain.",
+
+ Pergaulan:"Mengucilkan atau membatasi hubungan sosial karena perbedaan agama.",
+
+ Digital:"Menyebarkan ujaran kebencian dan informasi provokatif di media sosial."
+
+ };
+
+ document.getElementById('ranahDetail').innerText=data[nama];
+
+}
+
+// ACCORDION
+
+function toggle(btn) {
+
+ btn.parentElement.classList.toggle('open');
+
+}
+
+function buatAccordion(id,data) {
+
+ document.getElementById(id).innerHTML=data.map(x=>`
+
+ <div class="item">
+
+ <button onclick="toggle(this)">${x[0]}</button>
+
+ <div class="answer">${x[1]}</div>
+
+ </div>`).join('');
+
+}
+
+buatAccordion('bentuk',[
+
+ ["Diskriminasi","Memperlakukan seseorang secara tidak adil karena perbedaan keyakinan."],
+
+ ["Penghinaan Agama","Mengejek atau merendahkan ajaran agama tertentu."],
+
+ ["Ujaran Kebencian","Menyebarkan komentar yang membenci kelompok agama."],
+
+ ["Tidak Menghormati Ibadah","Mengganggu orang lain saat menjalankan ibadah."],
+
+ ["Prasangka","Memberi penilaian negatif berdasarkan identitas agama."]
+
+]);
+
+buatAccordion('faktor',[
+
+ ["Pemahaman Agama Sempit","Merasa paling benar dan merendahkan keyakinan orang lain."],
+
+ ["Lingkungan Sosial","Pengaruh keluarga dan pergaulan."],
+
+ ["Prasangka dan Stereotip","Menilai kelompok lain berdasarkan anggapan negatif."],
+
+ ["Media Sosial","Berita palsu dan provokasi mudah menyebar."],
+
+ ["Kurang Interaksi","Minim komunikasi memperkuat kesalahpahaman."]
+
+]);
+
+// SOLUSI
+
+buatAccordion('solusiList',[
+
+ ["Perkuat Pemahaman Agama","Utamakan akhlak, keadilan dan penghormatan."],
+
+ ["Bangun Dialog Santun","Bicarakan perbedaan dengan baik."],
+
+ ["Kerja Sama Mahasiswa","Libatkan mahasiswa lintas kelompok."],
+
+ ["Bijak Bermedia Sosial","Periksa informasi sebelum membagikan."],
+
+ ["Tegur Secara Bijaksana","Hentikan tindakan merendahkan."],
+
+ ["Berikan Keteladanan","Menjadi contoh dalam menghargai perbedaan."]
+
+]);
+
+buatAccordion('saranList',[
+
+ ["Mahasiswa","Hormati keyakinan orang lain dan jaga ucapan."],
+
+ ["Organisasi","Dorong kerja sama dan partisipasi tanpa diskriminasi."],
+
+ ["Pihak Kampus","Ciptakan lingkungan aman dan ruang pengaduan."],
+
+ ["Peneliti Lanjut","Lakukan survei dan wawancara untuk memperkaya penelitian."]
+
+]);
+
+// CHECKLIST
+
+const kebiasaan=[
+
+"Menahan diri dari ejekan agama lain.",
+
+"Memeriksa fakta sebelum membagikan informasi.",
+
+"Bekerja sama dengan teman berbeda keyakinan.",
+
+"Tidak mengucilkan teman karena agama.",
+
+"Menegur komentar kebencian dengan santun.",
+
+"Menjadi teladan dalam menghargai perbedaan."
+
+];
+
+document.getElementById('checklist').innerHTML=kebiasaan.map((x,i)=>`
+
+<div class="item">
+
+<label>
+
+<input type="checkbox" onchange="updateProgress()">
+
+${x}
+
+</label>
+
+</div>`).join('');
+
+function updateProgress() {
+
+ const total=document.querySelectorAll('#checklist input:checked').length;
+
+ document.getElementById('progress').innerText=total+" dari 6 kebiasaan dipilih ("+Math.round(total/6*100)+"%)";
+
+}
+
+// DATA KUIS
+
+const soal=[
+
+{
+
+q:"Manakah yang termasuk bentuk intoleransi?",
+
+o:["Diskusi santun","Diskriminasi","Kerja sama","Dialog"],
+
+a:1
+
+},
+
+{
+
+q:"Apa faktor penyebab intoleransi?",
+
+o:["Kerja sama","Media sosial","Toleransi","Persahabatan"],
+
+a:1
+
+},
+
+{
+
+q:"Siapa tokoh Teori Pembelajaran Sosial?",
+
+o:["Lewis Coser","Albert Bandura","Karl Marx","Max Weber"],
+
+a:1
+
+},
+
+{
+
+q:"Apa pesan QS. Al-Hujurat ayat 13?",
+
+o:["Saling mengenal","Saling bermusuhan","Memaksakan agama","Menghindari teman"],
+
+a:0
+
+},
+
+{
+
+q:"Apa makna tidak ada paksaan dalam agama?",
+
+o:["Menghormati kebebasan beragama","Memaksakan keyakinan","Menghina agama lain","Menolak perbedaan"],
+
+a:0
+
+},
+
+{
+
+q:"Apa tindakan saat menemukan ujaran kebencian?",
+
+o:["Menyebarkan","Mengejek balik","Menegur dengan santun","Mendiamkan semuanya"],
+
+a:2
+
+}
+
+];
+
+let nomor=0;
+
+let skor=0;
+
+let dijawab=false;
+
+function tampilSoal() {
+
+ dijawab=false;
+
+ const s=soal[nomor];
+
+ document.getElementById('nomor').innerText="Soal "+(nomor+1)+" dari 6 | Skor: "+skor;
+
+ document.getElementById('pertanyaan').innerText=s.q;
+
+ document.getElementById('hasil').innerText="";
+
+ document.getElementById('next').style.display="none";
+
+ document.getElementById('pilihan').innerHTML=s.o.map((x,i)=>`
+
+ <button class="option" onclick="jawab(${i},this)">${x}</button>
+
+ `).join('');
+
+}
+
+function jawab(pilihan,btn) {
+
+ if(dijawab)return;
+
+ dijawab=true;
+
+ const s=soal[nomor];
+
+ const semua=document.querySelectorAll('.option');
+
+ semua.forEach(b=>b.disabled=true);
+
+ if(pilihan===s.a) {
+
+ skor++;
+
+ btn.classList.add('correct');
+
+ document.getElementById('hasil').innerText="Benar! Jawaban kamu tepat.";
+
+ } else {
+
+ btn.classList.add('wrong');
+
+ semua[s.a].classList.add('correct');
+
+ document.getElementById('hasil').innerText="Kurang tepat. Jawaban yang benar: "+s.o[s.a];
+
+ }
+
+ document.getElementById('nomor').innerText="Soal "+(nomor+1)+" dari 6 | Skor: "+skor;
+
+ document.getElementById('next').style.display="inline-block";
+
+ document.getElementById('next').innerText=nomor===5?"Lihat Hasil":"Soal Berikutnya";
+
+}
+
+function lanjut() {
+
+ nomor++;
+
+ if(nomor<soal.length) {
+
+ tampilSoal();
+
+ } else {
+
+ document.querySelector('#kuis .card').innerHTML=`
+
+ <h2>Hasil Kuis</h2>
+
+ <h3>Skor kamu: ${skor} dari 6</h3>
+
+ <p>${Math.round(skor/6*100)}%</p>
+
+ <button class="primary-btn" onclick="ulang()">Ulangi Kuis</button>
+
+ `;
+
+ }
+
+}
+
+function ulang() {
+
+ nomor=0;
+
+ skor=0;
+
+ document.querySelector('#kuis .card').innerHTML=`
+
+ <h2>Kuis Intoleransi Beragama</h2>
+
+ <p id="nomor"></p>
+
+ <h3 id="pertanyaan"></h3>
+
+ <div id="pilihan"></div>
+
+ <div id="hasil"></div>
+
+ <button id="next" class="primary-btn" onclick="lanjut()" style="display:none">Soal Berikutnya</button>
+
+ `;
+
+ tampilSoal();
+
+}
+
+tampilSoal();
+
+</script>
+
 </body>
+
 </html>
